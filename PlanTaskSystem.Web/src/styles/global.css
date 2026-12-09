@@ -1,0 +1,112 @@
+:root {
+  --sidebar-width: 220px;
+  --header-height: 56px;
+  --primary: #409eff;
+  --bg-page: #f3f5f9;
+  --border: #ebeef5;
+  --breakpoint-md: 768px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei',
+    Arial, sans-serif;
+  background: var(--bg-page);
+  color: #303133;
+  font-size: 14px;
+}
+
+.page-container {
+  padding: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- 响应式工具类 ---------- */
+
+/* 表格横向滚动包裹 */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 仅桌面端显示（移动端隐藏） */
+.hidden-desktop {
+  display: none;
+}
+
+/* 仅移动端显示（桌面端隐藏） */
+.hidden-mobile {
+  display: initial;
+}
+
+@media (min-width: 768px) {
+  .hidden-desktop {
+    display: initial;
+  }
+
+  .hidden-mobile {
+    display: none;
+  }
+}
+
+/* ---------- 窄屏（移动端）适配 ---------- */
+@media (max-width: 767px) {
+  .page-container {
+    padding: 10px;
+  }
+
+  .flex-between {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .card {
+    border-radius: 8px;
+  }
+
+  /* 弹窗在窄屏占满两侧留白 */
+  .el-dialog {
+    width: 92vw !important;
+    margin: 10px auto !important;
+  }
+
+  /* 下拉/弹层在窄屏避免过宽 */
+  .el-popper {
+    max-width: 90vw;
+  }
+
+  /* 抽屉在窄屏占满整屏 */
+  .el-drawer {
+    width: 100% !important;
+  }
+}
